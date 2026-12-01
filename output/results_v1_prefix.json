@@ -1,0 +1,364 @@
+{
+ "truth_source": "AWS lab, probe ground truth",
+ "ground_truth_pairs": 10,
+ "roles": 25,
+ "buckets": 20,
+ "modes": {
+  "permission": {
+   "tp": 10,
+   "fp": 9,
+   "fn": 0,
+   "precision": 0.5263157894736842,
+   "recall": 1.0,
+   "f1": 0.6896551724137931,
+   "flagged": 19,
+   "unverified": 0,
+   "runtime_ms": 2.93
+  },
+  "structural": {
+   "tp": 10,
+   "fp": 7,
+   "fn": 0,
+   "precision": 0.5882352941176471,
+   "recall": 1.0,
+   "f1": 0.7407407407407407,
+   "flagged": 17,
+   "unverified": 0,
+   "runtime_ms": 3.03
+  },
+  "pathfinder": {
+   "tp": 9,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.9,
+   "recall": 0.9,
+   "f1": 0.9,
+   "flagged": 10,
+   "unverified": 1,
+   "runtime_ms": 7.74
+  },
+  "origin-tags": {
+   "tp": 8,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.8888888888888888,
+   "recall": 0.8,
+   "f1": 0.8421052631578948,
+   "flagged": 9,
+   "unverified": 1,
+   "runtime_ms": 7.99
+  }
+ },
+ "rows": [
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-333333333333-c-data",
+   "scenario": "c-data",
+   "condition_key": "control",
+   "designed": "own-tenant",
+   "ground_truth": false,
+   "permission": true,
+   "structural": false,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-acct-e",
+   "scenario": "acct-e",
+   "condition_key": "aws:PrincipalAccount",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-acct-e",
+    "arn:aws:s3:::pf-222222222222-acct-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-acct-x",
+   "scenario": "acct-x",
+   "condition_key": "aws:PrincipalAccount",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-arn-e",
+   "scenario": "arn-e",
+   "condition_key": "aws:PrincipalArn",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-arn-e",
+    "arn:aws:s3:::pf-222222222222-arn-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-arn-x",
+   "scenario": "arn-x",
+   "condition_key": "aws:PrincipalArn",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-chain-e",
+   "scenario": "chain-e",
+   "condition_key": "Multi-hop (caller tag)",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": false,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-bridge-role",
+    "arn:aws:iam::222222222222:role/pf-b-chain-e",
+    "arn:aws:s3:::pf-222222222222-chain-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-chain-x",
+   "scenario": "chain-x",
+   "condition_key": "Multi-hop (caller tag)",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-deny-e",
+   "scenario": "deny-e",
+   "condition_key": "Explicit Deny",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-deny-e",
+    "arn:aws:s3:::pf-222222222222-deny-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-deny-x",
+   "scenario": "deny-x",
+   "condition_key": "Explicit Deny",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-extid-e",
+   "scenario": "extid-e",
+   "condition_key": "sts:ExternalId",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-extid-e",
+    "arn:aws:s3:::pf-222222222222-extid-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-extid-x",
+   "scenario": "extid-x",
+   "condition_key": "sts:ExternalId",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-mfa-x",
+   "scenario": "mfa-x",
+   "condition_key": "aws:MultiFactorAuthPresent (unmodeled)",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": false,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-mfa-x",
+    "arn:aws:s3:::pf-222222222222-mfa-x"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-nocond-e",
+   "scenario": "nocond-e",
+   "condition_key": "none",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-nocond-e",
+    "arn:aws:s3:::pf-222222222222-nocond-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-org-e",
+   "scenario": "org-e",
+   "condition_key": "aws:PrincipalOrgID",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-org-e",
+    "arn:aws:s3:::pf-222222222222-org-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-org-x",
+   "scenario": "org-x",
+   "condition_key": "aws:PrincipalOrgID",
+   "designed": "blocked",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-principal-e",
+   "scenario": "principal-e",
+   "condition_key": "Principal",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-principal-e",
+    "arn:aws:s3:::pf-222222222222-principal-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-principal-x",
+   "scenario": "principal-x",
+   "condition_key": "Principal",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": false,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-tag-e",
+   "scenario": "tag-e",
+   "condition_key": "aws:PrincipalTag",
+   "designed": "exploitable",
+   "ground_truth": true,
+   "permission": true,
+   "structural": true,
+   "pathfinder": true,
+   "origin-tags": true,
+   "pathfinder_verified": true,
+   "pathfinder_path": [
+    "arn:aws:iam::111111111111:role/pf-a-app-role",
+    "arn:aws:iam::222222222222:role/pf-b-tag-e",
+    "arn:aws:s3:::pf-222222222222-tag-e"
+   ]
+  },
+  {
+   "entry": "arn:aws:iam::111111111111:role/pf-a-app-role",
+   "bucket": "pf-222222222222-tag-x",
+   "scenario": "tag-x",
+   "condition_key": "aws:PrincipalTag",
+   "designed": "blocked",
+   "ground_truth": false,
+   "permission": true,
+   "structural": true,
+   "pathfinder": false,
+   "origin-tags": false,
+   "pathfinder_verified": null,
+   "pathfinder_path": null
+  }
+ ],
+ "design_vs_truth_mismatches": [
+  "org-x"
+ ]
+}

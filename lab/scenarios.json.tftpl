@@ -1,0 +1,102 @@
+{
+  "_comment": "Single source of truth for the Pathfinder lab. Rendered by Terraform (templatefile) to deploy, and by pathfinder.labspec to simulate offline. Placeholders: A, B, C (tenant account IDs), ORG (organization ID). Scenario suffix -e = designed exploitable from Tenant A, -x = designed blocked twin. No trust policy is world-assumable: every Principal is a tenant account, a named role, or '*' constrained by aws:PrincipalOrgID.",
+  "roles": [
+    {"tenant": "A", "name": "pf-a-app-role", "entry": true,
+     "tags": {"TenantID": "A", "Team": "platform"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${A}:root"}, "Action": "sts:AssumeRole"}]},
+     "assume": ["arn:aws:iam::*:role/pf-*"],
+     "scenario": "", "condition_key": ""},
+    {"tenant": "A", "name": "pf-a-data-role", "entry": false,
+     "tags": {"TenantID": "A"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${A}:root"}, "Action": "sts:AssumeRole"}]},
+     "assume": [], "scenario": "a-data", "condition_key": ""},
+    {"tenant": "A", "name": "pf-a-vendor-role", "entry": false,
+     "tags": {"TenantID": "A"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${A}:root"}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"sts:ExternalId": "pf-shared-ext"}}}]},
+     "assume": [], "scenario": "", "condition_key": ""},
+
+    {"tenant": "B", "name": "pf-b-app-role", "entry": true,
+     "tags": {"TenantID": "B", "Team": "tenant-b"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${B}:root"}, "Action": "sts:AssumeRole"}]},
+     "assume": ["arn:aws:iam::${B}:role/pf-b-*"], "scenario": "", "condition_key": ""},
+
+    {"tenant": "B", "name": "pf-b-nocond-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole"}]},
+     "assume": [], "scenario": "nocond-e", "condition_key": "none"},
+
+    {"tenant": "B", "name": "pf-b-tag-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalTag/Team": "platform"}}}]},
+     "assume": [], "scenario": "tag-e", "condition_key": "aws:PrincipalTag"},
+    {"tenant": "B", "name": "pf-b-tag-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalTag/TenantID": "B"}}}]},
+     "assume": [], "scenario": "tag-x", "condition_key": "aws:PrincipalTag"},
+
+    {"tenant": "B", "name": "pf-b-acct-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalAccount": ["${A}", "${B}"]}}}]},
+     "assume": [], "scenario": "acct-e", "condition_key": "aws:PrincipalAccount"},
+    {"tenant": "B", "name": "pf-b-acct-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalAccount": "${B}"}}}]},
+     "assume": [], "scenario": "acct-x", "condition_key": "aws:PrincipalAccount"},
+
+    {"tenant": "B", "name": "pf-b-arn-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"ArnLike": {"aws:PrincipalArn": "arn:aws:iam::*:role/pf-*-app-role"}}}]},
+     "assume": [], "scenario": "arn-e", "condition_key": "aws:PrincipalArn"},
+    {"tenant": "B", "name": "pf-b-arn-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"ArnLike": {"aws:PrincipalArn": "arn:aws:iam::${B}:role/pf-*-app-role"}}}]},
+     "assume": [], "scenario": "arn-x", "condition_key": "aws:PrincipalArn"},
+
+    {"tenant": "B", "name": "pf-b-org-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalOrgID": "${ORG}"}}}]},
+     "assume": [], "scenario": "org-e", "condition_key": "aws:PrincipalOrgID"},
+    {"tenant": "B", "name": "pf-b-org-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalOrgID": "${ORG}", "aws:PrincipalTag/TenantID": "B"}}}]},
+     "assume": [], "scenario": "org-x", "condition_key": "aws:PrincipalOrgID"},
+
+    {"tenant": "B", "name": "pf-b-extid-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"sts:ExternalId": "pf-shared-ext"}}}]},
+     "assume": [], "scenario": "extid-e", "condition_key": "sts:ExternalId"},
+    {"tenant": "B", "name": "pf-b-extid-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"sts:ExternalId": "pf-b-9f3c7a21"}}}]},
+     "assume": [], "scenario": "extid-x", "condition_key": "sts:ExternalId"},
+
+    {"tenant": "B", "name": "pf-b-deny-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [
+       {"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole"},
+       {"Effect": "Deny", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalTag/Quarantined": "true"}}}]},
+     "assume": [], "scenario": "deny-e", "condition_key": "Explicit Deny"},
+    {"tenant": "B", "name": "pf-b-deny-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [
+       {"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole"},
+       {"Effect": "Deny", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole", "Condition": {"StringNotEquals": {"aws:PrincipalAccount": "${B}"}}}]},
+     "assume": [], "scenario": "deny-x", "condition_key": "Explicit Deny"},
+
+    {"tenant": "B", "name": "pf-b-principal-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${B}:role/pf-b-app-role", "arn:aws:iam::${A}:role/pf-a-app-role"]}, "Action": "sts:AssumeRole"}]},
+     "assume": [], "scenario": "principal-e", "condition_key": "Principal"},
+    {"tenant": "B", "name": "pf-b-principal-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${B}:role/pf-b-app-role"}, "Action": "sts:AssumeRole"}]},
+     "assume": [], "scenario": "principal-x", "condition_key": "Principal"},
+
+    {"tenant": "B", "name": "pf-b-mfa-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole", "Condition": {"Bool": {"aws:MultiFactorAuthPresent": "true"}}}]},
+     "assume": [], "scenario": "mfa-x", "condition_key": "aws:MultiFactorAuthPresent (unmodeled)"},
+
+    {"tenant": "B", "name": "pf-b-bridge-role", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::${A}:root", "arn:aws:iam::${B}:root", "arn:aws:iam::${C}:root"]}, "Action": "sts:AssumeRole"}]},
+     "assume": ["arn:aws:iam::${B}:role/pf-b-chain-*"], "scenario": "", "condition_key": ""},
+    {"tenant": "B", "name": "pf-b-chain-e", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${B}:root"}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"aws:PrincipalTag/TenantID": "B"}}}]},
+     "assume": [], "scenario": "chain-e", "condition_key": "Multi-hop (caller tag)"},
+    {"tenant": "B", "name": "pf-b-chain-x", "entry": false, "tags": {"TenantID": "B"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${B}:root"}, "Action": "sts:AssumeRole", "Condition": {"ArnEquals": {"aws:PrincipalArn": "arn:aws:iam::${B}:role/pf-b-app-role"}}}]},
+     "assume": [], "scenario": "chain-x", "condition_key": "Multi-hop (caller tag)"},
+
+    {"tenant": "C", "name": "pf-c-app-role", "entry": true,
+     "tags": {"TenantID": "C", "Team": "tenant-c"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${C}:root"}, "Action": "sts:AssumeRole"}]},
+     "assume": ["arn:aws:iam::${C}:role/pf-c-*"], "scenario": "", "condition_key": ""},
+    {"tenant": "C", "name": "pf-c-data-role", "entry": false, "tags": {"TenantID": "C"},
+     "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::${C}:root"}, "Action": "sts:AssumeRole"}]},
+     "assume": [], "scenario": "c-data", "condition_key": "control"}
+  ]
+}

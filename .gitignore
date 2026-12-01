@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+lab/.terraform/
+lab/terraform.tfstate*
+lab/terraform.tfvars
+exports/
+output/lab_config.json
+output/probe.json
+output/*.log
+output/simulated.*
+output/figures/*.png

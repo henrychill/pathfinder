@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and replace the placeholders with your three member account IDs.
+# Terraform refuses to run while any placeholder (123456789012) is still here.
+tenant_accounts = {
+  A = "123456789012" # pathfinder-tenant-a (attacker side)
+  B = "123456789012" # pathfinder-tenant-b (victim)
+  C = "123456789012" # pathfinder-tenant-c (isolated control)
+}

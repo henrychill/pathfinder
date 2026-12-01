@@ -1,0 +1,191 @@
+[
+ {
+  "victims": 1,
+  "roles": 25,
+  "buckets": 20,
+  "entries": 3,
+  "mode": "permission",
+  "seconds": 0.002373308001551777,
+  "flagged": 19
+ },
+ {
+  "victims": 1,
+  "roles": 25,
+  "buckets": 20,
+  "entries": 3,
+  "mode": "structural",
+  "seconds": 0.0026572810020297766,
+  "flagged": 17
+ },
+ {
+  "victims": 1,
+  "roles": 25,
+  "buckets": 20,
+  "entries": 3,
+  "mode": "pathfinder",
+  "seconds": 0.0073668609984451905,
+  "flagged": 11
+ },
+ {
+  "victims": 2,
+  "roles": 45,
+  "buckets": 38,
+  "entries": 4,
+  "mode": "permission",
+  "seconds": 0.004927199988742359,
+  "flagged": 37
+ },
+ {
+  "victims": 2,
+  "roles": 45,
+  "buckets": 38,
+  "entries": 4,
+  "mode": "structural",
+  "seconds": 0.012211387002025731,
+  "flagged": 34
+ },
+ {
+  "victims": 2,
+  "roles": 45,
+  "buckets": 38,
+  "entries": 4,
+  "mode": "pathfinder",
+  "seconds": 0.04547402799653355,
+  "flagged": 22
+ },
+ {
+  "victims": 4,
+  "roles": 85,
+  "buckets": 74,
+  "entries": 6,
+  "mode": "permission",
+  "seconds": 0.016674287006026134,
+  "flagged": 73
+ },
+ {
+  "victims": 4,
+  "roles": 85,
+  "buckets": 74,
+  "entries": 6,
+  "mode": "structural",
+  "seconds": 0.052641247006249614,
+  "flagged": 68
+ },
+ {
+  "victims": 4,
+  "roles": 85,
+  "buckets": 74,
+  "entries": 6,
+  "mode": "pathfinder",
+  "seconds": 0.2087619719968643,
+  "flagged": 44
+ },
+ {
+  "victims": 8,
+  "roles": 165,
+  "buckets": 146,
+  "entries": 10,
+  "mode": "permission",
+  "seconds": 0.058112243001232855,
+  "flagged": 145
+ },
+ {
+  "victims": 8,
+  "roles": 165,
+  "buckets": 146,
+  "entries": 10,
+  "mode": "structural",
+  "seconds": 0.21983525599353015,
+  "flagged": 136
+ },
+ {
+  "victims": 8,
+  "roles": 165,
+  "buckets": 146,
+  "entries": 10,
+  "mode": "pathfinder",
+  "seconds": 0.910653213999467,
+  "flagged": 88
+ },
+ {
+  "victims": 16,
+  "roles": 325,
+  "buckets": 290,
+  "entries": 18,
+  "mode": "permission",
+  "seconds": 0.2218203749944223,
+  "flagged": 289
+ },
+ {
+  "victims": 16,
+  "roles": 325,
+  "buckets": 290,
+  "entries": 18,
+  "mode": "structural",
+  "seconds": 0.902875422994839,
+  "flagged": 272
+ },
+ {
+  "victims": 16,
+  "roles": 325,
+  "buckets": 290,
+  "entries": 18,
+  "mode": "pathfinder",
+  "seconds": 3.8497936289932113,
+  "flagged": 176
+ },
+ {
+  "victims": 32,
+  "roles": 645,
+  "buckets": 578,
+  "entries": 34,
+  "mode": "permission",
+  "seconds": 0.860873351994087,
+  "flagged": 577
+ },
+ {
+  "victims": 32,
+  "roles": 645,
+  "buckets": 578,
+  "entries": 34,
+  "mode": "structural",
+  "seconds": 3.7639319320005598,
+  "flagged": 544
+ },
+ {
+  "victims": 32,
+  "roles": 645,
+  "buckets": 578,
+  "entries": 34,
+  "mode": "pathfinder",
+  "seconds": 16.525484224010142,
+  "flagged": 352
+ },
+ {
+  "victims": 64,
+  "roles": 1285,
+  "buckets": 1154,
+  "entries": 66,
+  "mode": "permission",
+  "seconds": 3.567494283997803,
+  "flagged": 1153
+ },
+ {
+  "victims": 64,
+  "roles": 1285,
+  "buckets": 1154,
+  "entries": 66,
+  "mode": "structural",
+  "seconds": 16.005764086992713,
+  "flagged": 1088
+ },
+ {
+  "victims": 64,
+  "roles": 1285,
+  "buckets": 1154,
+  "entries": 66,
+  "mode": "pathfinder",
+  "seconds": 70.12699448199419,
+  "flagged": 704
+ }
+]
