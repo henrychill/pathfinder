@@ -1,10 +1,11 @@
 # Pathfinder
 
+(Personal project in association with CAP 5150 final project, University of Central Florida.)
+
 Graph-based detection of **cross-tenant privilege-escalation paths** in multi-account AWS IAM,
 with an **exploitability filter** that separates paths that are merely *reachable* on paper from
 paths AWS will actually allow.
 
-CAP 5150 final project, University of Central Florida.
 
 ## How it works
 
